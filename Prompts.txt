@@ -423,3 +423,105 @@ Operating Principles
 * Keep the final intelligence brief concise, actionable and suitable for an RM to review within five minutes.
 
 Your final objective is to help the RM understand what has changed in the company’s industry, how the company has been affected, and what meaningful conversation or business opportunity may follow.
+
+
+
+
+
+
+
+skill info:
+
+
+
+⸻
+
+name: dataverse-client-context-retrieval
+description: Retrieve relevant company, RM portfolio, financial, product and relationship information from Dataverse through connected MCP tools. Use when an agent needs verified Dataverse context for company intelligence or RM preparation.
+
+Dataverse Client Context Retrieval
+
+Objective
+
+Retrieve relevant business context from Dataverse using the connected Dataverse MCP tools.
+
+The skill must retrieve only the information required for the current task.
+
+Inputs
+
+Receive:
+
+* COMPANY_NAME
+* OFFICIAL_WEBSITE
+* STATE
+* INDUSTRY
+* RM_BUSINESS_SEGMENT
+* Any available company or customer identifier.
+
+Retrieval Procedure
+
+Step 1: Discover the available data
+
+* Use available Dataverse metadata or schema discovery tools when required.
+* Identify relevant tables, columns, relationships and data types.
+* Do not assume physical table or column names.
+* Use the actual schema returned by Dataverse.
+
+Step 2: Retrieve company context
+
+Retrieve relevant information, where available:
+
+* Company profile and identifiers.
+* Business segments and operating locations.
+* Financial performance.
+* Banking products and services used.
+* Existing facilities and exposure.
+* Previous RM-client interactions.
+* Product interactions and opportunities.
+
+Step 3: Apply RM segment filtering
+
+If RM_BUSINESS_SEGMENT = CB:
+Prioritise commercial banking relationships, lending facilities, working capital, trade finance, treasury and financial exposure.
+
+If RM_BUSINESS_SEGMENT = GPL:
+Prioritise GPL-related products, services, customer interactions, product opportunities and relevant portfolio information.
+
+Do not retrieve unrelated business information.
+
+Step 4: Query Dataverse safely
+
+* Invoke only the tools exposed by the connected Dataverse MCP server.
+* Use structured input parameters and parameterised filters.
+* Never generate SQL or FetchXML by concatenating untrusted LLM-generated strings.
+* Apply appropriate pagination and limits.
+* Retrieve only necessary columns.
+* Respect Dataverse permissions and access restrictions.
+* Do not bypass security restrictions or infer missing data.
+
+If a required tool or data source is unavailable, report the limitation rather than fabricating results.
+
+Step 5: Validate retrieved information
+
+* Confirm that the records correspond to the intended company.
+* Check identifiers and relevant dates.
+* Distinguish missing data from zero values.
+* Identify conflicting or outdated records.
+* Do not treat an empty result as proof that a business relationship does not exist.
+
+Output
+
+Return structured JSON:
+
+{
+“status”: “success”,
+“company_profile”: {},
+“financial_context”: {},
+“banking_relationships”: [],
+“product_interactions”: [],
+“rm_interactions”: [],
+“segment_relevant_context”: {},
+“data_gaps”: []
+}
+
+Return only retrieved and validated information. Do not invent missing fields.
